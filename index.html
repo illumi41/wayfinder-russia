@@ -75,10 +75,10 @@ details p{margin:12px 0 0;color:var(--muted)}
 .slide{flex:0 0 100%;aspect-ratio:16/9;position:relative;display:grid;place-items:center;background:linear-gradient(135deg,#262626,#4a3322);color:#d4d4d4}
 .slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .slide .ico{font-size:2.8rem}
-#contact-us{position:fixed;inset:0;margin:auto;width:min(420px,calc(100% - 32px));height:fit-content;max-height:calc(100% - 32px);overflow:auto;padding:26px 24px 24px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-#contact-us::backdrop{background:rgba(0,0,0,.7)}
+dialog.pop{position:fixed;inset:0;margin:auto;width:min(420px,calc(100% - 32px));height:fit-content;max-height:calc(100% - 32px);overflow:auto;padding:26px 24px 24px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+dialog.pop::backdrop{background:rgba(0,0,0,.7)}
 body:has(dialog[open]){overflow:hidden}
-#contact-us h2{font-size:1.5rem;line-height:1.2;margin:0 0 6px;padding-right:44px}
+dialog.pop h2{font-size:1.5rem;line-height:1.2;margin:0 0 6px;padding-right:44px}
 .x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--panel2);color:#fff;font-size:1.4rem;line-height:1;cursor:pointer}
 .cu p{color:var(--muted);margin:0 0 14px;font-size:.95rem}
 .cu form{display:grid;gap:12px}
@@ -90,6 +90,7 @@ body:has(dialog[open]){overflow:hidden}
 .cu .msg{margin:0;font-size:.9rem;display:none}
 .cu .msg.ok{display:block;color:#34d399;text-align:center;padding:18px 0;font-size:1.05rem}
 .cu .msg.err{display:block;color:#f87171}
+.cu .msg.wait{display:block;color:var(--muted);text-align:center}
 .col{display:flex;flex-direction:column;gap:16px}
 .col .pc{flex:1}
 .avb{background:var(--card);border-radius:24px;padding:22px 24px}
@@ -124,6 +125,10 @@ button.avc:disabled{cursor:not-allowed}
 .dots button{pointer-events:auto;width:14px;height:14px;border-radius:50%;border:0;background:rgba(255,255,255,.4);padding:0;cursor:pointer;transition:background .2s,transform .2s}
 .dots button.on{background:#fff;transform:scale(1.25)}
 @media(max-width:560px){.nav{width:40px;height:40px}.slide .cap{padding:60px 18px 52px}.slide .cap b{font-size:1.4rem}.slide .cap span{font-size:.88rem}.dots{bottom:16px}.cnt{top:12px;right:12px}}
+#to-top{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:15;width:48px;height:48px;border-radius:50%;border:0;background:var(--orange);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(217,119,6,.4);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
+#to-top.on{opacity:1;transform:none;pointer-events:auto}
+#to-top:hover{filter:brightness(1.1)}
+#to-top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .svc{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .sc{background:#101010;border:1px solid var(--line);border-radius:20px;padding:26px}
 .sc .ic{width:56px;height:56px;border-radius:14px;background:#3a2a25;display:grid;place-items:center;font-size:1.7rem;margin-bottom:16px}
@@ -152,6 +157,7 @@ footer{background:#0a0a0a;border-top:1px solid #1c1c1c;padding:64px 0 28px}
 .bot{border-top:1px solid #1c1c1c;margin-top:30px;padding-top:22px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--muted);font-size:.95rem}
 .bot a{color:var(--orange);font-weight:700}
 @media(max-width:700px){.ask{text-align:left}.ask p{margin-left:0}}
+.cu textarea{min-height:110px;resize:vertical}
 </style>
 </head>
 <body>
@@ -313,7 +319,7 @@ footer{background:#0a0a0a;border-top:1px solid #1c1c1c;padding:64px 0 28px}
   </div>
 </section>
 
-<dialog id="contact-us" aria-labelledby="cu-title">
+<dialog class="pop" id="contact-us" aria-labelledby="cu-title">
   <button type="button" class="x" aria-label="Закрыть">×</button>
   <div class="cu">
     <h2 id="cu-title">Оставьте заявку</h2>
@@ -332,6 +338,24 @@ footer{background:#0a0a0a;border-top:1px solid #1c1c1c;padding:64px 0 28px}
   </div>
 </dialog>
 
+<dialog class="pop" id="ask-us" aria-labelledby="ask-title">
+  <button type="button" class="x" aria-label="Закрыть">×</button>
+  <div class="cu">
+    <h2 id="ask-title">Задайте вопрос</h2>
+    <p>Мы лично ответим на ваш email</p>
+    <form id="qf">
+      <label>Ваше имя<input name="name" autocomplete="name" required></label>
+      <label>Ваш email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Ваш вопрос<textarea name="question" rows="4" required></textarea></label>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
+      <p class="msg" id="qf-msg" role="status"></p>
+      <button class="btn" type="submit">Отправить</button>
+    </form>
+  </div>
+</dialog>
+
+<button type="button" id="to-top" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg></button>
+
 <footer id="contact">
   <div class="wrap">
     <div class="ft">
@@ -343,7 +367,7 @@ footer{background:#0a0a0a;border-top:1px solid #1c1c1c;padding:64px 0 28px}
       <div class="ask">
         <h4>Остались вопросы о поездке?</h4>
         <p>Напишите нам: мы лично ответим, поможем выбрать программу и подготовиться к поездке.</p>
-        <a class="btn" href="mailto:apply.wayfinderchina@outlook.com?subject=Заявка">Задать вопрос</a>
+        <a class="btn" id="ask-open" href="mailto:apply.wayfinderchina@outlook.com?subject=%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20WayFinder%20China">Задать вопрос</a>
       </div>
     </div>
     <div class="cols">
@@ -376,12 +400,13 @@ pos(false);play();
 <script>
 (function(){
 var pop=document.getElementById('contact-us');
+var openedAt=0;
 function openPop(prog,month){
   prog=prog||'Не указана';month=month||'Не указан';
   document.getElementById('cf-program').value=prog;
   document.getElementById('cf-month').value=month;
   document.getElementById('cf-sel').textContent='Программа: '+prog+' · Месяц: '+month;
-  if(!pop.open)pop.showModal();
+  if(!pop.open){pop.showModal();openedAt=Date.now();}
 }
 document.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('.avc[data-month]');
@@ -393,8 +418,9 @@ pop.addEventListener('click',function(e){if(e.target===pop){var r=pop.getBoundin
 var cf=document.getElementById('cf'),cm=document.getElementById('cf-msg');
 cf.addEventListener('submit',function(e){
   e.preventDefault();
+  if(openedAt&&Date.now()-openedAt<3000){cm.className='msg err';cm.textContent='Проверьте данные и нажмите «Отправить» ещё раз.';openedAt=0;return;}
   var btn=cf.querySelector('button[type=submit]');
-  btn.disabled=true;cm.className='msg';cm.textContent='';
+  var label=btn.textContent;btn.disabled=true;btn.textContent='Отправляем…';cm.className='msg wait';cm.textContent='Отправляем заявку, это может занять несколько секунд…';
   var d=new FormData(cf);
   var mail='mailto:apply.wayfinderchina@outlook.com?subject='+encodeURIComponent('Заявка с сайта WayFinder China')+'&body='+encodeURIComponent('Программа: '+d.get('program')+'\nМесяц: '+d.get('month')+'\nИмя: '+d.get('name')+'\nEmail: '+d.get('email')+'\nТелефон: '+d.get('phone'));
   d.append('_subject','Заявка с сайта WayFinder China');
@@ -411,7 +437,7 @@ cf.addEventListener('submit',function(e){
       cm.className='msg err';cm.textContent='Автоматическая отправка недоступна. Открываем письмо в вашей почтовой программе: нажмите в ней «Отправить».';
       window.location.href=mail;
     })
-    .then(function(){btn.disabled=false});
+    .then(function(){btn.disabled=false;btn.textContent=label});
 });
 })();
 </script>
@@ -435,6 +461,43 @@ document.querySelectorAll('.av').forEach(function(box){
   });
   box.innerHTML='<h5>Выберите месяц заезда · 2027</h5><p class="hint">Нажмите на подходящий месяц, чтобы оставить заявку.</p><div class="avg">'+cells+'</div>';
 });
+})();
+</script>
+<script>
+(function(){
+var dlg=document.getElementById('ask-us'),open=document.getElementById('ask-open'),f=document.getElementById('qf'),m=document.getElementById('qf-msg'),at=0;
+open.addEventListener('click',function(e){e.preventDefault();if(!dlg.open){dlg.showModal();at=Date.now();}});
+dlg.querySelector('.x').addEventListener('click',function(){dlg.close()});
+dlg.addEventListener('click',function(e){if(e.target===dlg){var r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}});
+f.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(at&&Date.now()-at<3000){m.className='msg err';m.textContent='Проверьте данные и нажмите «Отправить» ещё раз.';at=0;return;}
+  var b=f.querySelector('button[type=submit]'),label=b.textContent;
+  b.disabled=true;b.textContent='Отправляем…';m.className='msg wait';m.textContent='Отправляем вопрос, это может занять несколько секунд…';
+  var d=new FormData(f);
+  var mail='mailto:apply.wayfinderchina@outlook.com?subject='+encodeURIComponent('Вопрос с сайта WayFinder China')+'&body='+encodeURIComponent('Имя: '+d.get('name')+'\nEmail: '+d.get('email')+'\nВопрос: '+d.get('question'));
+  d.append('_subject','Вопрос с сайта WayFinder China');
+  d.append('_captcha','false');
+  fetch('https://formsubmit.co/ajax/apply.wayfinderchina@outlook.com',{method:'POST',headers:{'Accept':'application/json'},body:d})
+    .then(function(r){if(!r.ok)throw new Error('bad');return r.json()})
+    .then(function(){
+      f.reset();m.className='msg ok';m.textContent='Спасибо! Мы получили ваш вопрос и скоро ответим.';b.style.display='none';
+      setTimeout(function(){if(dlg.open)dlg.close();b.style.display='';m.className='msg';m.textContent=''},3500);
+    })
+    .catch(function(){
+      m.className='msg err';m.textContent='Автоматическая отправка недоступна. Открываем письмо в вашей почтовой программе: нажмите в ней «Отправить».';
+      window.location.href=mail;
+    })
+    .then(function(){b.disabled=false;b.textContent=label});
+});
+})();
+</script>
+<script>
+(function(){
+var b=document.getElementById('to-top');if(!b)return;
+function chk(){b.classList.toggle('on',(window.pageYOffset||document.documentElement.scrollTop)>500)}
+window.addEventListener('scroll',chk,{passive:true});chk();
+b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
 })();
 </script>
 </body>
