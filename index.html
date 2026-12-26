@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>WayFinder China — культурное погружение в Китай</title>
-<meta name="claude:search" content="Russian-language landing page for WayFinder China, a three-week China culture and language immersion on a farm near Jiangyou, Sichuan, with 1-week and 3-week programs. Dark design with orange accents matching wayfinderchina.com: hero, who we are, programs, what is included, photos, contacts; each program has a dropdown with the detailed plan and an application popup form.">
+<meta name="claude:search" content="Russian-language landing page for WayFinder China, a three-week China culture and language immersion on a farm near Jiangyou, Sichuan, with 1-week and 2-week programs. Dark design with orange accents matching wayfinderchina.com: hero, who we are, programs, what is included, photos, contacts; each program has a dropdown with the detailed plan and an application popup form.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
@@ -21,7 +21,7 @@ nav .links a:hover{color:var(--orange)}
 @media(max-width:560px){nav .wrap{height:auto;flex-direction:column;padding:8px 24px 10px;gap:2px}nav .links a{margin:0 9px;font-size:.88rem}.brand{font-size:1.15rem}html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 96px)}}
 .hero{min-height:84vh;display:grid;place-items:center;text-align:center;padding:90px 0 70px;position:relative;background:radial-gradient(ellipse at 50% 105%,rgba(217,119,6,.5),transparent 62%),linear-gradient(rgba(14,18,20,.5),rgba(10,10,10,.9)),linear-gradient(180deg,#44565b,#4a3a22 65%,#7a5420)}
 .hero h1{font-size:clamp(2.8rem,10vw,6.2rem);line-height:1;font-weight:800;letter-spacing:-.03em;margin:0 0 18px}
-.hero .tag{text-transform:uppercase;letter-spacing:.18em;font-size:clamp(.9rem,2.4vw,1.3rem);font-weight:500}
+.hero .tag{margin-bottom:34px;text-transform:uppercase;letter-spacing:.18em;font-size:clamp(.9rem,2.4vw,1.3rem);font-weight:500}
 .hero p{max-width:640px;margin:18px auto 34px;color:#e5e5e5;font-size:1.1rem}
 .btn{display:inline-block;background:var(--orange);color:#fff;padding:16px 36px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 8px 30px rgba(217,119,6,.35)}
 .btn:hover{filter:brightness(1.1)}
@@ -95,6 +95,13 @@ dialog.pop h2{font-size:1.5rem;line-height:1.2;margin:0 0 6px;padding-right:44px
 .col .pc{flex:1}
 .avb{background:var(--card);border-radius:24px;padding:22px 24px}
 .avb h5{margin:0 0 12px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);font-weight:700}
+.cmp-h{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted);margin:0 0 6px}
+.cmp-h.acc{color:var(--orange);margin-top:16px}
+.pc .cmp-base{margin:0 0 4px;font-size:.92rem}
+.pc ul.ck.plus{background:rgba(217,119,6,.08);border:1px solid rgba(217,119,6,.35);border-radius:14px;padding:12px 14px 6px;color:#f5e9dc}
+.pc ul.ck.plus li::before{content:"+ ";color:var(--orange);font-weight:800}
+.tag2{display:inline-block;margin-left:8px;background:var(--orange);color:#fff;font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:999px;vertical-align:middle;white-space:nowrap}
+.pc .inc1{color:#fff;font-weight:700;margin:0 0 4px}
 .av{margin-top:auto;padding-top:4px}
 .av h5{margin:0 0 6px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);font-weight:700}
 .av .hint{margin:0 0 12px;color:var(--muted);font-size:.9rem}
@@ -125,10 +132,10 @@ button.avc:disabled{cursor:not-allowed}
 .dots button{pointer-events:auto;width:14px;height:14px;border-radius:50%;border:0;background:rgba(255,255,255,.4);padding:0;cursor:pointer;transition:background .2s,transform .2s}
 .dots button.on{background:#fff;transform:scale(1.25)}
 @media(max-width:560px){.nav{width:40px;height:40px}.slide .cap{padding:60px 18px 52px}.slide .cap b{font-size:1.4rem}.slide .cap span{font-size:.88rem}.dots{bottom:16px}.cnt{top:12px;right:12px}}
-#to-top{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:15;width:48px;height:48px;border-radius:50%;border:0;background:var(--orange);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(217,119,6,.4);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
+#to-top{position:fixed;right:clamp(16px,2.2vw,40px);bottom:calc(clamp(16px,2.2vw,40px) + env(safe-area-inset-bottom,0px));z-index:15;width:clamp(58px,4.6vw,92px);height:clamp(58px,4.6vw,92px);border-radius:50%;border:0;background:var(--orange);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 30px rgba(217,119,6,.5);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
 #to-top.on{opacity:1;transform:none;pointer-events:auto}
 #to-top:hover{filter:brightness(1.1)}
-#to-top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#to-top svg{width:52%;height:52%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .svc{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .sc{background:#101010;border:1px solid var(--line);border-radius:20px;padding:26px}
 .sc .ic{width:56px;height:56px;border-radius:14px;background:#3a2a25;display:grid;place-items:center;font-size:1.7rem;margin-bottom:16px}
@@ -154,7 +161,7 @@ footer{background:#0a0a0a;border-top:1px solid #1c1c1c;padding:64px 0 28px}
 .ask p{margin-left:auto}
 .cols{display:flex;flex-wrap:wrap;gap:40px;border-top:1px solid #1c1c1c;margin-top:40px;padding-top:30px;color:var(--muted)}
 .cols b{display:block;color:#fff;margin-bottom:6px}
-.bot{border-top:1px solid #1c1c1c;margin-top:30px;padding-top:22px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--muted);font-size:.95rem}
+.bot{border-top:1px solid #1c1c1c;margin-top:44px;padding-top:22px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--muted);font-size:.95rem}
 .bot a{color:var(--orange);font-weight:700}
 @media(max-width:700px){.ask{text-align:left}.ask p{margin-left:0}}
 .cu textarea{min-height:110px;resize:vertical}
@@ -168,7 +175,6 @@ footer{background:#0a0a0a;border-top:1px solid #1c1c1c;padding:64px 0 28px}
   <div class="wrap">
     <h1>WayFinder China</h1>
     <div class="tag">Живой Китай без туристических шаблонов</div>
-    <p>Программа для тех, кто увлечён китайским языком и культурой и хочет не смотреть на Китай со стороны, а прожить его. Создатель проекта и ваш наставник на всё время путешествия, Чжао Линь, откроет вам Китай, который не покажет ни одно турагентство.</p>
     <a class="btn" href="#programs">Выбрать программу</a>
   </div>
   <div class="arrow">↓</div>
@@ -200,8 +206,7 @@ footer{background:#0a0a0a;border-top:1px solid #1c1c1c;padding:64px 0 28px}
 <section class="dark" id="gallery">
   <div class="wrap">
     <div class="eb">Фото</div>
-    <h2>Люди и места</h2>
-    <p class="sub">Здесь появятся фотографии с программы.</p>
+    <h2 style="margin-bottom:40px">Люди и места</h2>
     <div class="car" id="car" role="region" aria-roledescription="carousel" aria-label="Фотографии программы">
       <button class="nav prev" aria-label="Назад"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
       <div class="viewport"><div class="track">
@@ -224,13 +229,12 @@ footer{background:#0a0a0a;border-top:1px solid #1c1c1c;padding:64px 0 28px}
 <section class="panel" id="included">
   <div class="wrap">
     <div class="eb">Что входит</div>
-    <h2>Основа программы</h2>
-    <p class="sub">Всё, что нужно для настоящего погружения.</p>
+    <h2 style="margin-bottom:40px">Основа программы</h2>
     <div class="svc">
       <div class="sc"><div class="ic">🏡</div><h4>Проживание</h4><p>Общежитие на территории фермы и базы отдыха; во время поездок в Чэнду и Сиань — размещение в хостелах.</p></div>
       <div class="sc"><div class="ic">🍜</div><h4>Питание</h4><p>3-разовое домашнее питание из натуральных продуктов, выращенных и собранных на ферме.</p></div>
       <div class="sc"><div class="ic">🚄</div><h4>Транспорт</h4><p>Все переезды внутри программы включены в стоимость (поездки в Сиань и Чэнду, билеты). Трансфер от аэропорта до фермы оплачивается отдельно.</p></div>
-      <div class="sc"><div class="ic">🎓</div><h4>Занятия</h4><p>10 или 30 часов китайского с носителем языка (в зависимости от выбранного формата) и регулярные культурные мастер-классы.</p></div>
+      <div class="sc"><div class="ic">🎓</div><h4>Занятия</h4><p>Практика китайского языка и регулярные культурные мастер-классы.</p></div>
     </div>
   </div>
 </section>
@@ -238,58 +242,47 @@ footer{background:#0a0a0a;border-top:1px solid #1c1c1c;padding:64px 0 28px}
 <section class="dark" id="programs">
   <div class="wrap">
     <div class="eb">Выберите формат</div>
-    <h2>Выберите свою <span class="grad">программу</span></h2>
-    <p class="sub">Начните с короткой поездки или погрузитесь полностью. Программа проходит на ферме близ Цзянъю, провинция Сычуань.</p>
+    <h2 style="margin-bottom:40px">Выберите свою <span class="grad">программу</span></h2>
     <div class="cards">
 
       <div class="col"><div class="pc">
         <span class="badge">ДЛЯ ЗНАКОМСТВА</span>
         <h3>1 неделя · Базовая</h3>
-        <p>Доступный формат, чтобы попробовать Китай и понять, подходит ли он вам: уроки языка, кулинария, живое общение с местными и два дня в Чэнду.</p>
+        <p>Доступный формат, чтобы попробовать Китай и понять, подходит ли он вам.</p>
         <div class="price">4 600 RMB</div>
         <ul class="ck">
-          <li>10 часов китайского языка</li>
+          <li>Современная китайская культура</li>
+          <li>Традиционная культура</li>
           <li>Кулинарный мастер-класс</li>
-          <li>День с местными: маджонг, жизнь семей, ужин с местными</li>
-          <li>2 дня прогулок по Чэнду (проживание и 5 приёмов пищи входят)</li>
-          <li>Прощальный обед и фотосессия</li>
-          <li>[Проживание на ферме и питание — уточнить]</li>
+          <li>Панда-парк</li>
+          <li>Посещение древнего буддийского храма</li>
+          <li>День хотпота</li>
+          <li>Родина Ли Бо</li>
+          <li>Знакомство с комьюнити</li>
+          <li>2-дневная поездка в Чэнду</li>
         </ul>
-        <details>
-          <summary>Что ещё в программе</summary>
-          <h5>День 1</h5><ul><li>Знакомство с фермой, урок 1</li><li>Современная китайская культура</li><li>Приветственный ужин</li></ul>
-          <h5>День 2</h5><ul><li>Урок 2</li><li>Традиционная культура</li></ul>
-          <h5>День 3</h5><ul><li>Урок 3</li><li>Кулинарный мастер-класс</li></ul>
-          <h5>День 4</h5><ul><li>Урок 4</li><li>Жизнь местных: маджонг, общение с жителями</li><li>Ужин с местными</li></ul>
-          <h5>День 5</h5><ul><li>Урок 5</li><li>Свободное время, сборы в Чэнду</li></ul>
-          <h5>День 6</h5><ul><li>Чэнду, день 1: прогулка по жилым кварталам</li></ul>
-          <h5>День 7</h5><ul><li>Чэнду, день 2: от деревни к современному городу</li><li>Прощальный обед и фотосессия, отъезд гостей</li></ul>
-        </details>
         <div class="av" data-prog="w1"></div>
       </div>
       </div>
 
       <div class="col"><div class="pc">
         <span class="badge g">ПОЛНОЕ ПОГРУЖЕНИЕ</span>
-        <h3>3 недели · Расширенная</h3>
-        <p>Больше времени, больше языковой практики и глубже знакомство с местной жизнью: от кулинарии и чайной церемонии до поездки в Сиань и встречи с пандами.</p>
-        <div class="price">11 999 RMB</div>
-        <ul class="ck">
-          <li>30 часов китайского языка</li>
-          <li>Регулярные культурные занятия</li>
+        <h3>2 недели · Расширенная</h3>
+        <p>Больше времени, больше языковой практики и глубже знакомство с местной жизнью.</p>
+        <div class="price">[XX XXX] RMB</div>
+        <p class="inc1">✓ Включает всё из программы на 1 неделю</p>
+        <div class="cmp-h acc">Дополнительно</div>
+        <ul class="ck plus">
           <li>3 дня в Сиане: Терракотовая армия, храм Дацыэнь, ночной рынок</li>
-          <li>4 кулинарных мастер-класса: пельмени, жареный рис, гунбао, мапо тофу — и день хотпота</li>
-          <li>Чайная церемония (кунфу-ча) и панда-парк</li>
-          <li>Родина Ли Бо, примерка ханьфу и фотопрогулка</li>
-          <li>Поход в горы с пикником, маджонг и карточные игры с местными</li>
-          <li>Группа 5–10 человек</li>
-          <li>[Проживание на ферме и питание — уточнить]</li>
+          <li>Уроки китайского языка</li>
+          <li>Поход в горы с пикником</li>
+          <li>Мастер-класс по каллиграфии</li>
+          <li>Фабрика соевого соуса</li>
         </ul>
         <details>
           <summary>Что ещё в программе</summary>
-          <h5>Неделя 1: основы</h5><ul><li>Знакомство с фермой, приветственный ужин</li><li>Современная китайская культура: цифровая жизнь</li><li>Традиционная культура: китайская медицина, семейное воспитание, этикет за столом</li><li>Ферма: фабрика соевого соуса</li></ul>
-          <h5>Неделя 2: Сиань и практика</h5><ul><li>Поезд из Цзянъю в Сиань и обратно</li><li>Сбор урожая на ферме и местный рынок</li></ul>
-          <h5>Неделя 3: современный Китай и финал</h5><ul><li>Жизнь местных: как живут люди, общение с жителями</li><li>Ферма: мастерская по соломе</li><li>Каллиграфия (по желанию) или посещение храма</li><li>Прощальное барбекю и фото на память</li></ul>
+          <h5>Неделя 1: основы</h5><ul><li>Знакомство с фермой, приветственный ужин</li><li>Современная китайская культура: цифровая жизнь</li><li>Традиционная культура: китайская медицина, семейное воспитание, этикет за столом</li><li>Ферма: фабрика соевого соуса</li><li>Жизнь местных: как живут люди, общение с жителями</li></ul>
+          <h5>Неделя 2: Сиань и практика</h5><ul><li>Поезд из Цзянъю в Сиань и обратно</li><li>Сбор урожая на ферме и местный рынок</li><li>Ферма: мастерская по соломе</li><li>Посещение храма</li><li>Каллиграфия (по желанию)</li><li>Прощальное барбекю и фото на память</li></ul>
           <h5>Язык</h5><ul><li>Уроки китайского на ферме, кроме дней в Сиане</li></ul>
         </details>
         <div class="av" data-prog="w3"></div>
@@ -303,16 +296,15 @@ footer{background:#0a0a0a;border-top:1px solid #1c1c1c;padding:64px 0 28px}
 <section class="dark alt" id="faq">
   <div class="wrap">
     <div class="eb">FAQ</div>
-    <h2>Частые <span class="grad">вопросы</span></h2>
-    <p class="sub">Ответы на то, что чаще всего спрашивают перед поездкой.</p>
+    <h2 style="margin-bottom:40px">Частые <span class="grad">вопросы</span></h2>
     <div class="days">
       <details><summary>Нужно ли знать китайский язык?</summary><p>Программа создана для тех, кто увлечён китайским языком и культурой, но знание языка не обязательно. Приветствуется знание английского — преподаватель свободно на нём говорит.</p></details>
       <details><summary>Сколько человек в группе?</summary><p>Камерная группа — 5–10 человек.</p></details>
       <details><summary>Где проходит программа?</summary><p>На ферме близ Цзянъю, провинция Сычуань, а также в поездках в Сиань и Чэнду.</p></details>
       <details><summary>Что входит в стоимость?</summary><p>В стоимость включены проживание (общежитие на ферме и хостелы в поездках), 3-разовое питание на ферме и во время поездок, транспорт внутри программы, занятия китайским, культурные активности и туристические поездки в Сиань и Чэнду. Отдельно оплачиваются международный авиаперелёт до Китая, трансфер от аэропорта до фермы, медицинская страховка и личные расходы.</p></details>
       <details><summary>Когда ближайший старт?</summary><p>Ближайшие заезды планируются на весну 2027 года. Оставьте заявку, и мы пришлём точные даты, когда откроется набор.</p></details>
-      <details><summary>Нужна ли виза и поможете ли вы с ней?</summary><p>Для граждан РФ действует безвизовый въезд в Китай на срок до 30 дней — он продлён до 31 декабря 2028 года и подходит для туризма и программ культурного обмена. Поскольку наши программы длятся 1 или 3 недели, виза не нужна. Потребуются загранпаспорт (действующий минимум 6 месяцев после выезда) и бесплатная электронная миграционная карта (QR-код перед вылетом, мы помогаем с заполнением), а регистрацию по месту пребывания мы поможем оформить на месте.</p></details>
-      <details><summary>Как подать заявку?</summary><p>Выберите программу и подходящий месяц заезда в разделе «Выберите свою программу» и заполните короткую форму или напишите нам на apply.wayfinderchina@outlook.com — мы ответим и расскажем подробности.</p></details>
+      <details><summary>Нужна ли виза и поможете ли вы с ней?</summary><p>Для граждан РФ действует безвизовый въезд в Китай на срок до 30 дней — он продлён до 31 декабря 2028 года и подходит для туризма и программ культурного обмена. Поскольку наши программы длятся 1 или 2 недели, виза не нужна. Потребуются загранпаспорт (действующий минимум 6 месяцев после выезда) и бесплатная электронная миграционная карта (QR-код перед вылетом, мы помогаем с заполнением), а регистрацию по месту пребывания мы поможем оформить на месте.</p></details>
+      <details><summary>Как подать заявку?</summary><p>Выберите программу и подходящий месяц заезда в разделе «Выберите свою программу» и заполните короткую форму или нажмите «Задать вопрос» внизу страницы — мы ответим и расскажем подробности.</p></details>
       <details><summary>До какого города брать билеты и как добраться до фермы?</summary><p>Удобнее всего прилетать в аэропорт Чэнду: оттуда нужно доехать на метро до железнодорожного вокзала и сесть на поезд до станции 青莲站 (Цинлянь). После записи мы вышлем вам подробную пошаговую инструкцию, как добраться.</p></details>
       <details><summary>Как в Китае платить и пользоваться интернетом?</summary><p>Перед поездкой мы даём подробный гайд: как привязать карту и настроить Alipay, а также какую eSIM или VPN выбрать для стабильного интернета.</p></details>
     </div>
@@ -370,10 +362,6 @@ footer{background:#0a0a0a;border-top:1px solid #1c1c1c;padding:64px 0 28px}
         <a class="btn" id="ask-open" href="mailto:apply.wayfinderchina@outlook.com?subject=%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20WayFinder%20China">Задать вопрос</a>
       </div>
     </div>
-    <div class="cols">
-      <div><b>Почта</b>apply.wayfinderchina@outlook.com</div>
-      
-    </div>
     <div class="bot"><span>© 2026 WayFinder China</span><span>Основной сайт: <a href="https://wayfinderchina.com">wayfinderchina.com</a></span></div>
   </div>
 </footer>
@@ -425,7 +413,7 @@ cf.addEventListener('submit',function(e){
   var mail='mailto:apply.wayfinderchina@outlook.com?subject='+encodeURIComponent('Заявка с сайта WayFinder China')+'&body='+encodeURIComponent('Программа: '+d.get('program')+'\nМесяц: '+d.get('month')+'\nИмя: '+d.get('name')+'\nEmail: '+d.get('email')+'\nТелефон: '+d.get('phone'));
   d.append('_subject','Заявка с сайта WayFinder China');
   d.append('_captcha','false');
-  fetch('https://formsubmit.co/ajax/apply.wayfinderchina@outlook.com',{method:'POST',headers:{'Accept':'application/json'},body:d})
+  sendForm('application',d)
     .then(function(r){if(!r.ok)throw new Error('bad');return r.json()})
     .then(function(){
       cf.reset();
@@ -452,7 +440,7 @@ var AVAIL={
 };
 var ST={free:['✓','Есть места'],busy:['!','Мало мест'],full:['✕','Мест нет']};
 function status(n){return n>=CAPACITY?'full':(n>=CAPACITY*0.6?'busy':'free')}
-var PN={w1:'1 неделя · Базовая',w3:'3 недели · Расширенная'};
+var PN={w1:'1 неделя · Базовая',w3:'2 недели · Расширенная'};
 document.querySelectorAll('.av').forEach(function(box){
   var k=box.getAttribute('data-prog'),cells='';
   (AVAIL[k]||[]).forEach(function(r){
@@ -478,7 +466,7 @@ f.addEventListener('submit',function(e){
   var mail='mailto:apply.wayfinderchina@outlook.com?subject='+encodeURIComponent('Вопрос с сайта WayFinder China')+'&body='+encodeURIComponent('Имя: '+d.get('name')+'\nEmail: '+d.get('email')+'\nВопрос: '+d.get('question'));
   d.append('_subject','Вопрос с сайта WayFinder China');
   d.append('_captcha','false');
-  fetch('https://formsubmit.co/ajax/apply.wayfinderchina@outlook.com',{method:'POST',headers:{'Accept':'application/json'},body:d})
+  sendForm('question',d)
     .then(function(r){if(!r.ok)throw new Error('bad');return r.json()})
     .then(function(){
       f.reset();m.className='msg ok';m.textContent='Спасибо! Мы получили ваш вопрос и скоро ответим.';b.style.display='none';
@@ -499,6 +487,19 @@ function chk(){b.classList.toggle('on',(window.pageYOffset||document.documentEle
 window.addEventListener('scroll',chk,{passive:true});chk();
 b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
 })();
+</script>
+<script>
+/* ОТПРАВКА ЗАЯВОК. Вставьте адрес вашего Cloudflare Worker между кавычками (см. инструкцию),
+   и заявки пойдут в Telegram через бота. Пока адрес пустой, работает старая отправка на почту. */
+var TG_WORKER='https://wayfinderapplications.honeyillumi.workers.dev';
+function sendForm(type,d){
+  if(TG_WORKER){
+    var o={type:type,website:d.get('_honey')||''};
+    d.forEach(function(v,k){if(k.charAt(0)!=='_')o[k]=v});
+    return fetch(TG_WORKER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});
+  }
+  return fetch('https://formsubmit.co/ajax/apply.wayfinderchina@outlook.com',{method:'POST',headers:{'Accept':'application/json'},body:d});
+}
 </script>
 </body>
 </html>
