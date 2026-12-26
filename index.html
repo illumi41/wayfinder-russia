@@ -324,6 +324,7 @@ footer{background:#0a0a0a;border-top:1px solid #1c1c1c;padding:64px 0 28px}
       <input type="hidden" name="program" id="cf-program" value="Не указана">
       <input type="hidden" name="month" id="cf-month" value="Не указан">
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
+      <div id="ts-app"></div>
       <p class="msg" id="cf-msg" role="status"></p>
       <button class="btn" type="submit">Отправить</button>
     </form>
@@ -340,6 +341,7 @@ footer{background:#0a0a0a;border-top:1px solid #1c1c1c;padding:64px 0 28px}
       <label>Ваш email<input name="email" type="email" autocomplete="email" required></label>
       <label>Ваш вопрос<textarea name="question" rows="4" required></textarea></label>
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
+      <div id="ts-ask"></div>
       <p class="msg" id="qf-msg" role="status"></p>
       <button class="btn" type="submit">Отправить</button>
     </form>
@@ -414,18 +416,14 @@ cf.addEventListener('submit',function(e){
   d.append('_subject','Заявка с сайта WayFinder China');
   d.append('_captcha','false');
   sendForm('application',d)
-    .then(function(r){if(!r.ok)throw new Error('bad');return r.json()})
     .then(function(){
       cf.reset();
       cm.className='msg ok';cm.textContent='Спасибо! Мы получили сообщение и скоро ответим.';
       btn.style.display='none';
       setTimeout(function(){if(pop.open)pop.close();btn.style.display='';cm.className='msg';cm.textContent=''},3500);
     })
-    .catch(function(){
-      cm.className='msg err';cm.textContent='Автоматическая отправка недоступна. Открываем письмо в вашей почтовой программе: нажмите в ней «Отправить».';
-      window.location.href=mail;
-    })
-    .then(function(){btn.disabled=false;btn.textContent=label});
+    .catch(function(err){showFail(cm,err,mail)})
+    .then(function(){btn.disabled=false;btn.textContent=label;resetCaptcha('ts-app')});
 });
 })();
 </script>
@@ -467,16 +465,12 @@ f.addEventListener('submit',function(e){
   d.append('_subject','Вопрос с сайта WayFinder China');
   d.append('_captcha','false');
   sendForm('question',d)
-    .then(function(r){if(!r.ok)throw new Error('bad');return r.json()})
     .then(function(){
       f.reset();m.className='msg ok';m.textContent='Спасибо! Мы получили ваш вопрос и скоро ответим.';b.style.display='none';
       setTimeout(function(){if(dlg.open)dlg.close();b.style.display='';m.className='msg';m.textContent=''},3500);
     })
-    .catch(function(){
-      m.className='msg err';m.textContent='Автоматическая отправка недоступна. Открываем письмо в вашей почтовой программе: нажмите в ней «Отправить».';
-      window.location.href=mail;
-    })
-    .then(function(){b.disabled=false;b.textContent=label});
+    .catch(function(err){showFail(m,err,mail)})
+    .then(function(){b.disabled=false;b.textContent=label;resetCaptcha('ts-ask')});
 });
 })();
 </script>
@@ -492,13 +486,70 @@ b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})
 /* ОТПРАВКА ЗАЯВОК. Вставьте адрес вашего Cloudflare Worker между кавычками (см. инструкцию),
    и заявки пойдут в Telegram через бота. Пока адрес пустой, работает старая отправка на почту. */
 var TG_WORKER='https://wayfinderapplications.honeyillumi.workers.dev';
+/* CAPTCHA (Cloudflare Turnstile): вставьте публичный Site Key между кавычками. Пока пусто, проверки нет. */
+var TS_SITEKEY='0x4AAAAAAHCYXGdCE1Z4XXY2';
+var tsIds={};
+function renderCaptcha(id){
+  if(!TS_SITEKEY||!window.turnstile)return;
+  var el=document.getElementById(id);
+  if(!el||el.getAttribute('data-r'))return;
+  el.setAttribute('data-r','1');
+  tsIds[id]=turnstile.render('#'+id,{sitekey:TS_SITEKEY,theme:'dark',size:window.innerWidth<400?'compact':'normal'});
+}
+function resetCaptcha(id){if(window.turnstile&&tsIds[id]!==undefined){try{turnstile.reset(tsIds[id])}catch(e){}}}
+if(TS_SITEKEY){
+  var tsS=document.createElement('script');
+  tsS.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';tsS.async=true;
+  tsS.onload=function(){
+    if(document.getElementById('contact-us').open)renderCaptcha('ts-app');
+    if(document.getElementById('ask-us').open)renderCaptcha('ts-ask');
+  };
+  document.head.appendChild(tsS);
+  document.addEventListener('click',function(e){
+    var t=e.target;if(!t||!t.closest)return;
+    if(t.closest('.avc[data-month]'))setTimeout(function(){renderCaptcha('ts-app')},60);
+    if(t.closest('#ask-open'))setTimeout(function(){renderCaptcha('ts-ask')},60);
+  });
+}
+function httpErr(code){var e=new Error(code);e.code=code;return e}
 function sendForm(type,d){
+  if(TS_SITEKEY&&!d.get('cf-turnstile-response'))return Promise.reject(httpErr('captcha-missing'));
+  var ctl=window.AbortController?new AbortController():null;
+  var timer=ctl?setTimeout(function(){ctl.abort()},15000):0;
+  var req;
   if(TG_WORKER){
     var o={type:type,website:d.get('_honey')||''};
     d.forEach(function(v,k){if(k.charAt(0)!=='_')o[k]=v});
-    return fetch(TG_WORKER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});
+    req=fetch(TG_WORKER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o),signal:ctl?ctl.signal:undefined});
+  }else{
+    req=fetch('https://formsubmit.co/ajax/apply.wayfinderchina@outlook.com',{method:'POST',headers:{'Accept':'application/json'},body:d,signal:ctl?ctl.signal:undefined});
   }
-  return fetch('https://formsubmit.co/ajax/apply.wayfinderchina@outlook.com',{method:'POST',headers:{'Accept':'application/json'},body:d});
+  return req.then(function(r){
+    clearTimeout(timer);
+    var j=r.json().catch(function(){return {}});
+    if(r.ok)return j;
+    return j.then(function(x){throw httpErr(x.error||('http'+r.status))});
+  },function(e){clearTimeout(timer);throw httpErr(e&&e.name==='AbortError'?'timeout':'network')});
+}
+var FAIL={
+  'captcha-missing':'Сначала пройдите проверку «Я не робот» над кнопкой. Если она не загружается, отправьте заявку письмом.',
+  captcha:'Проверка «Я не робот» не пройдена. Попробуйте ещё раз.',
+  invalid:'Проверьте поля: нужны имя и email или телефон.',
+  timeout:'Сервер долго не отвечает. Попробуйте ещё раз через минуту.',
+  network:'Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.',
+  origin:'Форма сейчас недоступна. Пожалуйста, отправьте заявку письмом.',
+  telegram:'Сервис временно недоступен. Попробуйте позже или отправьте заявку письмом.'
+};
+function showFail(el,err,mail){
+  var c=(err&&err.code)||'';
+  el.className='msg err';
+  el.textContent=FAIL[c]||FAIL.telegram;
+  if(c!=='invalid'){
+    var a=document.createElement('a');
+    a.href=mail;a.textContent=' Отправить письмом';
+    a.style.color='#fbbf24';a.style.fontWeight='700';
+    el.appendChild(a);
+  }
 }
 </script>
 </body>
